@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Версия для планшета 768 × 1024 – Задание 5</title>
+<meta name="description" content="Задание 5: Планшет – версия сайта-лендинга «Станислав Варг» 768 × 1024 (живой сайт в масштабе под экран).">
+<link rel="stylesheet" href="../view.css">
+</head>
+<body data-adaptive="tablet">
+
+<header class="v-top">
+  <div class="v-bar">
+    <a class="v-back" href="../">← К заданию 5</a>
+    <nav class="v-switch" aria-label="Адаптивы сайта">
+      <a class="v-tab" href="../pk/">ПК <span>1440</span></a>
+      <a class="v-tab is-active" href="../tablet/" aria-current="page">Планшет <span>768</span></a>
+      <a class="v-tab" href="../phone/">Смартфон <span>390</span></a>
+    </nav>
+    <div class="v-actions">
+      <label class="v-grid" id="gridLabel"><input type="checkbox" id="grid"> Сетка колонок</label>
+      <a class="v-live" href="../site/">Живой сайт →</a>
+    </div>
+  </div>
+</header>
+
+<div class="v-note"><b>Версия для планшета:</b> 768 × 1024, сетка 8 колонок (margin 40, gutter 20). Страница показана целиком, масштаб подстраивается под экран. На телефоне поверните экран горизонтально – макеты крупнее.</div>
+
+<main class="v-stage" id="stage">
+  <div class="v-frame" id="frame">
+    <iframe id="site" src="../site/index.html" width="768" height="8461" title="Планшет: сайт-лендинг «Станислав Варг»" loading="eager"></iframe>
+  </div>
+</main>
+
+<p class="v-foot">Три адаптива: <a href="../pk/">ПК 1440</a> · <a href="../tablet/">планшет 768</a> · <a href="../phone/">смартфон 390</a> · <a href="../site/">один живой сайт для всех устройств</a></p>
+
+<script>
+(function () {
+  var FW = 768, FALLBACK_H = 8461;
+  var stage = document.getElementById('stage');
+  var frame = document.getElementById('frame');
+  var iframe = document.getElementById('site');
+  var grid = document.getElementById('grid');
+  var gridLabel = document.getElementById('gridLabel');
+  var baseSrc = '../site/index.html';
+  var gridSrc = '../site/index_grid.html';
+  var scale = 1, H = FALLBACK_H;
+
+  function measure() {
+    try {
+      var d = iframe.contentDocument;
+      if (d && d.documentElement) {
+        var h = Math.max(d.body ? d.body.scrollHeight : 0, d.documentElement.scrollHeight);
+        if (h > 400) H = h;
+      }
+    } catch (e) {}
+  }
+
+  function layout() {
+    var cs = getComputedStyle(stage);
+    var avail = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    scale = Math.min(1, avail / FW);
+    iframe.style.width = FW + 'px';
+    iframe.style.height = H + 'px';
+    iframe.style.transform = 'scale(' + scale + ')';
+    frame.style.width = Math.round(FW * scale) + 'px';
+    frame.style.height = Math.round(H * scale) + 'px';
+  }
+
+  function hookAnchors() {
+    try {
+      var d = iframe.contentDocument;
+      if (!d) return;
+      d.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var id = a.getAttribute('href').slice(1);
+          var el = id ? d.getElementById(id) : null;
+          if (!el) return;
+          e.preventDefault();
+          var top = frame.getBoundingClientRect().top + window.pageYOffset + el.getBoundingClientRect().top * scale;
+          window.scrollTo({ top: Math.max(0, top - 80), behavior: 'smooth' });
+        });
+      });
+    } catch (e) {}
+  }
+
+  function afterLoad() {
+    measure(); layout(); hookAnchors();
+    setTimeout(function () { measure(); layout(); }, 500);
+  }
+
+  iframe.addEventListener('load', afterLoad);
+  window.addEventListener('resize', layout);
+  window.addEventListener('orientationchange', function () { setTimeout(layout, 200); });
+  grid.addEventListener('change', function () {
+    gridLabel.classList.toggle('is-on', grid.checked);
+    var y = window.pageYOffset;
+    iframe.src = grid.checked ? gridSrc : baseSrc;
+    window.scrollTo(0, y);
+  });
+
+  layout();
+  setTimeout(function () {
+    if (iframe.contentDocument && iframe.contentDocument.readyState === 'complete') afterLoad();
+  }, 400);
+})();
+</script>
+</body>
+</html>

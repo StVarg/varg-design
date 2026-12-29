@@ -26,6 +26,7 @@
     <p class="lead">Сайт-лендинг журналиста-интервьюера: ПК 1440 × 1024 (сетка 12 колонок), планшет 768 × 1024 (8 колонок) и смартфон 390 × 844 (4 колонки). Сначала вайрфрейм, потом дизайн; макеты собраны в PSD (Photoshop), есть файлы для Figma и SVG-экраны.</p>
     <div class="hero-actions">
       <a class="btn" href="site/index.html">Открыть сайт-лендинг →</a>
+      <a class="btn btn-ghost" href="#adaptives">Три адаптива</a>
       <a class="btn btn-ghost" href="#files">Файлы задания</a>
     </div>
   </div>
@@ -45,12 +46,48 @@
 
     <div class="live">
       <div>
-        <h3>Сайт работает прямо здесь</h3>
-        <p>Адаптив проверяется шириной окна: 1440 px – ПК, 768 px – планшет, 390 px – смартфон. Отдельная ссылка открывает ту же страницу с наложенной сеткой колонок.</p>
+        <h3>Одна ссылка на живой сайт</h3>
+        <p>Открывается нормально на любом устройстве: на ПК – версия 1440 px, на планшете – 768 px, на смартфоне – 390 px. Страница сама подстраивается под экран. Отдельная ссылка открывает её же с наложенной сеткой колонок.</p>
       </div>
       <div class="btns">
         <a class="btn btn-ink" href="site/index.html">Открыть сайт →</a>
         <a class="btn btn-line" href="site/index_grid.html">Версия с сеткой</a>
+      </div>
+    </div>
+
+    <div class="adaptives" id="adaptives">
+      <div class="adaptives-head">
+        <h3>Три ссылки на адаптивы</h3>
+        <p>Каждая ссылка открывается нормально на телефоне, планшете и ПК и показывает свой адаптив целиком. Внутри есть переключатель «Сетка колонок».</p>
+      </div>
+      <div class="adaptives-grid">
+        <a class="adp" href="pk/">
+          <span class="adp-thumb"><img src="assets/t5_desktop.jpg" alt="ПК-версия сайта, 1440 × 1024" loading="lazy"></span>
+          <span class="adp-body">
+            <span class="adp-k">ПК · 1440 × 1024</span>
+            <b>ПК-версия</b>
+            <span class="adp-desc">Сетка 12 колонок: stretch, margin 100, gutter 30</span>
+            <span class="adp-go">Открыть →</span>
+          </span>
+        </a>
+        <a class="adp" href="tablet/">
+          <span class="adp-thumb"><img src="assets/t5_tablet.jpg" alt="Версия для планшета, 768 × 1024" loading="lazy"></span>
+          <span class="adp-body">
+            <span class="adp-k">Планшет · 768 × 1024</span>
+            <b>Версия для планшета</b>
+            <span class="adp-desc">Сетка 8 колонок: margin 40, gutter 20</span>
+            <span class="adp-go">Открыть →</span>
+          </span>
+        </a>
+        <a class="adp" href="phone/">
+          <span class="adp-thumb adp-thumb-phone"><img src="assets/t5_phone.jpg" alt="Версия для смартфона, 390 × 844" loading="lazy"></span>
+          <span class="adp-body">
+            <span class="adp-k">Смартфон · 390 × 844</span>
+            <b>Версия для смартфона</b>
+            <span class="adp-desc">Сетка 4 колонки: margin 20, gutter 12</span>
+            <span class="adp-go">Открыть →</span>
+          </span>
+        </a>
       </div>
     </div>
 

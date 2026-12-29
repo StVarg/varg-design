@@ -4,14 +4,21 @@
 
 Страница задания: https://stvarg.github.io/varg-design/
 
-Живой сайт-лендинг: https://stvarg.github.io/varg-design/site/
+Живой сайт-лендинг (одна ссылка, адаптируется сам под ПК / планшет / телефон):
+https://stvarg.github.io/varg-design/site/
+
+Три ссылки на адаптивы (открываются на любом устройстве, показывают свой адаптив):
+- ПК 1440 × 1024: https://stvarg.github.io/varg-design/pk/
+- планшет 768 × 1024: https://stvarg.github.io/varg-design/tablet/
+- смартфон 390 × 844: https://stvarg.github.io/varg-design/phone/
 
 Версия с сеткой колонок: https://stvarg.github.io/varg-design/site/index_grid.html
 
 ## Что внутри
 
-- `index.html` – страница задания 5 со ссылками на файлы;
+- `index.html` – страница задания 5 со ссылками на адаптивы и файлы;
 - `site/` – сайт-лендинг (HTML, CSS, SVG; адаптив 1440 / 768 / 390);
+- `pk/`, `tablet/`, `phone/` + `view.css` – три ссылки на адаптивы (живой сайт в iframe нужной ширины, масштаб под экран, переключатель сетки);
 - `files/` – прототип и дизайн (PDF), PSD одним архивом, Figma/SVG, .sketch, сайт архивом;
 - `assets/` – превью для страницы.
 
